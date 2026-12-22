@@ -1,0 +1,98 @@
+// Инициализация карты
+const map = L.map('map').setView([55.7558, 37.6173], 10);
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap, © CartoDB',
+    subdomains: 'abcd',
+    maxZoom: 19
+}).addTo(map);
+
+// Исторические данные (2016–2020)
+const historicalData = [
+    { year: 2016, month: 1, aqi: 85,  pm25: 35.0, pm10: 50.0, no2: 40.0, water: 120.0, co: 0.5,  so2: 5.0,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2016, month: 6, aqi: 60,  pm25: 22.0, pm10: 35.0, no2: 30.0, water: 150.0, co: 0.4,  so2: 4.0,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2017, month: 1, aqi: 90,  pm25: 40.0, pm10: 55.0, no2: 45.0, water: 110.0, co: 0.6,  so2: 6.0,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2018, month: 1, aqi: 95,  pm25: 42.0, pm10: 58.0, no2: 48.0, water: 105.0, co: 0.65, so2: 6.5,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2019, month: 1, aqi: 100, pm25: 45.0, pm10: 60.0, no2: 50.0, water: 100.0, co: 0.7,  so2: 7.0,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2020, month: 1, aqi: 80,  pm25: 32.0, pm10: 48.0, no2: 42.0, water: 115.0, co: 0.6,  so2: 6.0,  lat: 55.7558, lon: 37.6173, name: "Москва (центр)" },
+    { year: 2020, month: 6, aqi: 45,  pm25: 15.0, pm10: 25.0, no2: 20.0, water: 190.0, co: 0.35, so2: 4.0,  lat: 55.85, lon: 37.45, name: "Северо-Запад" },
+    { year: 2020, month: 6, aqi: 110, pm25: 48.0, pm10: 65.0, no2: 55.0, water: 95.0,  co: 0.8,  so2: 8.0,  lat: 55.65, lon: 37.75, name: "Юго-Восток" },
+    { year: 2020, month: 6, aqi: 30,  pm25: 10.0, pm10: 18.0, no2: 15.0, water: 200.0, co: 0.2,  so2: 3.0,  lat: 55.75, lon: 37.85, name: "Восток" }
+];
+
+let currentLayer = 'air';
+let markers = [];
+
+// Цвет по значению
+function getColor(value) {
+    if (value < 50) return '#2ECC71';
+    if (value < 100) return '#F1C40F';
+    return '#E74C3C';
+}
+
+// Значение для текущего слоя
+function getValueForLayer(record) {
+    if (currentLayer === 'air') return record.aqi;
+    if (currentLayer === 'water') return record.water;
+    return record.co * 100;
+}
+
+// Заголовок для шторки
+function getLayerTitle() {
+    if (currentLayer === 'air') return 'Воздух · Москва';
+    if (currentLayer === 'water') return 'Вода · Москва';
+    return 'Выбросы · Москва';
+}
+
+// Отрисовка маркеров
+function renderMarkers() {
+    markers.forEach(m => map.removeLayer(m));
+    markers = [];
+
+    historicalData.forEach(record => {
+        const value = getValueForLayer(record);
+        const color = getColor(value);
+
+        const circle = L.circleMarker([record.lat, record.lon], {
+            radius: 24,
+            fillColor: color,
+            color: '#FFFFFF',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.65
+        }).addTo(map);
+
+        circle.on('click', () => {
+            document.getElementById('sheetTitle').textContent = getLayerTitle();
+            const aqiEl = document.getElementById('sheetAqi');
+            const detailsEl = document.getElementById('sheetDetails');
+
+            if (currentLayer === 'air') {
+                aqiEl.textContent = `AQI ${record.aqi}`;
+                aqiEl.className = 'aqi ' + (record.aqi < 50 ? 'good' : record.aqi < 100 ? 'moderate' : 'bad');
+                detailsEl.textContent = `PM2.5: ${record.pm25} · PM10: ${record.pm10} · NO2: ${record.no2}`;
+            } else if (currentLayer === 'water') {
+                aqiEl.textContent = `Река: ${record.water.toFixed(0)} м³/с`;
+                aqiEl.className = 'aqi good';
+                detailsEl.textContent = `Данные за ${record.year} год`;
+            } else {
+                aqiEl.textContent = `CO: ${record.co} · SO2: ${record.so2}`;
+                aqiEl.className = 'aqi bad';
+                detailsEl.textContent = `Данные за ${record.year} год`;
+            }
+        });
+
+        markers.push(circle);
+    });
+}
+
+// Смена слоя
+function setLayer(layer, btn) {
+    currentLayer = layer;
+    document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMarkers();
+}
+
+// Первичная отрисовка
+renderMarkers();
