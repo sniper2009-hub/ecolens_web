@@ -1,0 +1,130 @@
+/* Сброс отступов */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основной фон и шрифт */
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: #1E1E1E;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* Карта на весь экран */
+#map {
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Логотип */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2ECC71;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Панель слоёв */
+.layers {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+    background: rgba(36, 44, 59, 0.95);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.layer-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #A0A0A0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.layer-btn.active {
+    background: #2ECC71;
+    color: #1E1E1E;
+    font-weight: bold;
+}
+
+/* Нижняя шторка */
+.sheet {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #242C3B;
+    padding: 20px 24px 24px;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.sheet .handle {
+    width: 40px;
+    height: 4px;
+    background: #5A6270;
+    border-radius: 2px;
+    margin: 0 auto 16px;
+}
+
+.sheet .title {
+    font-size: 14px;
+    color: #A0A0A0;
+    margin-bottom: 4px;
+}
+
+.sheet .aqi {
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.sheet .aqi.good { color: #2ECC71; }
+.sheet .aqi.moderate { color: #F1C40F; }
+.sheet .aqi.bad { color: #E74C3C; }
+
+.sheet .details {
+    font-size: 14px;
+    color: #fff;
+    margin-top: 8px;
+}
+
+/* Легенда */
+.legend {
+    position: absolute;
+    bottom: 200px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(36, 44, 59, 0.9);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.legend div {
+    display: flex;
+    align-items: center;
+    margin: 4px 0;
+}
+
+.legend span.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
