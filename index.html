@@ -21,6 +21,30 @@
         <button class="layer-btn" onclick="setLayer('emissions', this)">Выбросы</button>
     </div>
 
+    <!-- Кнопка "Настройки" -->
+<button class="settings-btn" onclick="openSettings()">⚙</button>
+
+<!-- Модальное окно настроек -->
+<div class="modal" id="settingsModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeSettings()">&times;</span>
+        <h2>Настройки</h2>
+
+        <div class="setting-row">
+            <span>Тема:</span>
+            <button id="themeToggle" onclick="toggleTheme()">Тёмная</button>
+        </div>
+
+        <hr>
+
+        <h3>О приложении</h3>
+        <p><strong>EcoLens</strong> — веб-визуализатор экологических данных (воздух, вода, выбросы).</p>
+        <p>Данные: исторические записи 2016–2020 (локальный набор).</p>
+        <p>Автор: Соколова Ольга Андреевна</p>
+        <p>© 2026</p>
+    </div>
+</div>
+
     <div class="legend">
         <div><span class="dot" style="background:#2ECC71"></span> Стабильно (AQI &lt; 50)</div>
         <div><span class="dot" style="background:#F1C40F"></span> Умеренно (50–100)</div>
