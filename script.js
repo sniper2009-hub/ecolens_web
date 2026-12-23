@@ -115,6 +115,8 @@ function toggleTheme() {
         btn.textContent = 'Тёмная';
     }
 }
+}
+
 
 
 // Первичная отрисовка
