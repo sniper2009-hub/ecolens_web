@@ -95,6 +95,7 @@ function setLayer(layer, btn) {
     document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderMarkers();
+{
 
     // Открыть настройки
 function openSettings() {
