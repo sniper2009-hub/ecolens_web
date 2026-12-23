@@ -61,15 +61,16 @@ function renderMarkers() {
             fillOpacity: 0.65
         }).addTo(map);
 
-        circle.on('click', () => {
+       circle.on('click', () => {
     document.getElementById('sheetTitle').textContent = getLayerTitle();
     const aqiEl = document.getElementById('sheetAqi');
     const detailsEl = document.getElementById('sheetDetails');
 
+    // Берём значение и цвет для текущего слоя
     const value = getValueForLayer(record);
     const color = getColor(value);
 
-    // Устанавливаем цвет текста в соответствии с цветом круга
+    // Ставим цвет текста такой же, как у круга
     aqiEl.style.color = color;
 
     if (currentLayer === 'air') {
