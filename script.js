@@ -62,24 +62,27 @@ function renderMarkers() {
         }).addTo(map);
 
         circle.on('click', () => {
-            document.getElementById('sheetTitle').textContent = getLayerTitle();
-            const aqiEl = document.getElementById('sheetAqi');
-            const detailsEl = document.getElementById('sheetDetails');
+    document.getElementById('sheetTitle').textContent = getLayerTitle();
+    const aqiEl = document.getElementById('sheetAqi');
+    const detailsEl = document.getElementById('sheetDetails');
 
-            if (currentLayer === 'air') {
-                aqiEl.textContent = `AQI ${record.aqi}`;
-                aqiEl.className = 'aqi ' + (record.aqi < 50 ? 'good' : record.aqi < 100 ? 'moderate' : 'bad');
-                detailsEl.textContent = `PM2.5: ${record.pm25} · PM10: ${record.pm10} · NO2: ${record.no2}`;
-            } else if (currentLayer === 'water') {
-                aqiEl.textContent = `Река: ${record.water.toFixed(0)} м³/с`;
-                aqiEl.className = 'aqi good';
-                detailsEl.textContent = `Данные за ${record.year} год`;
-            } else {
-                aqiEl.textContent = `CO: ${record.co} · SO2: ${record.so2}`;
-                aqiEl.className = 'aqi bad';
-                detailsEl.textContent = `Данные за ${record.year} год`;
-            }
-        });
+    const value = getValueForLayer(record);
+    const color = getColor(value);
+
+    // Устанавливаем цвет текста в соответствии с цветом круга
+    aqiEl.style.color = color;
+
+    if (currentLayer === 'air') {
+        aqiEl.textContent = `AQI ${record.aqi}`;
+        detailsEl.textContent = `PM2.5: ${record.pm25} · PM10: ${record.pm10} · NO2: ${record.no2}`;
+    } else if (currentLayer === 'water') {
+        aqiEl.textContent = `Река: ${record.water.toFixed(0)} м³/с`;
+        detailsEl.textContent = `Данные за ${record.year} год`;
+    } else {
+        aqiEl.textContent = `CO: ${record.co} · SO2: ${record.so2}`;
+        detailsEl.textContent = `Данные за ${record.year} год`;
+    }
+});
 
         markers.push(circle);
     });
