@@ -95,6 +95,28 @@ function setLayer(layer, btn) {
     document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderMarkers();
+
+    // Открыть настройки
+function openSettings() {
+    document.getElementById('settingsModal').style.display = 'block';
+}
+
+// Закрыть настройки
+function closeSettings() {
+    document.getElementById('settingsModal').style.display = 'none';
+}
+
+// Переключение темы
+function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeToggle');
+    body.classList.toggle('light-theme');
+    if (body.classList.contains('light-theme')) {
+        btn.textContent = 'Светлая';
+    } else {
+        btn.textContent = 'Тёмная';
+    }
+}
 }
 
 // Первичная отрисовка
