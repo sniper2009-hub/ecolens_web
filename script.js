@@ -111,11 +111,12 @@ function toggleTheme() {
     body.classList.toggle('light-theme');
     if (body.classList.contains('light-theme')) {
         btn.textContent = 'Светлая';
-    } else {
+    } 
+    else {
         btn.textContent = 'Тёмная';
     }
 }
-}
+
 
 
 
