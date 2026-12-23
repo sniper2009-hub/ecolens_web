@@ -101,12 +101,10 @@ function openSettings() {
     document.getElementById('settingsModal').style.display = 'block';
 }
 
-// Закрыть настройки
 function closeSettings() {
     document.getElementById('settingsModal').style.display = 'none';
 }
 
-// Переключение темы
 function toggleTheme() {
     const body = document.body;
     const btn = document.getElementById('themeToggle');
@@ -117,7 +115,7 @@ function toggleTheme() {
         btn.textContent = 'Тёмная';
     }
 }
-}
+
 
 // Первичная отрисовка
 renderMarkers();
