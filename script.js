@@ -51,6 +51,7 @@ function renderMarkers() {
     historicalData.forEach(record => {
         const value = getValueForLayer(record);
         const color = getColor(value);
+        updateGradient(value);
 
         const circle = L.circleMarker([record.lat, record.lon], {
             radius: 24,
