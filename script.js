@@ -118,6 +118,16 @@ function toggleTheme() {
     }
 }
 
+function updateGradient(value) {
+    const bar = document.getElementById('gradientBar');
+    bar.className = 'gradient-bar';
+    if (value < 50) bar.classList.add('gradient-green');
+    else if (value < 100) bar.classList.add('gradient-yellow');
+    else if (value < 150) bar.classList.add('gradient-orange');
+    else if (value < 200) bar.classList.add('gradient-red');
+    else bar.classList.add('gradient-purple');
+}
+
 const fishingSpots = [
     { lat: 55.75, lon: 37.62, allowed: true,  name: 'Москва-река (центр)' },
     { lat: 55.70, lon: 37.65, allowed: false, name: 'Москва-река (юг)' },
