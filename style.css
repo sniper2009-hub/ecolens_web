@@ -130,52 +130,25 @@ body {
     margin-top: 8px;
 }
 
-/* Легенда */
 .legend {
     position: absolute;
+    z-index: 1000;
+    background: rgba(36, 44, 59, 0.9);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #fff;
+}
+
+.legend-small {
     bottom: 200px;
     right: 20px;
-    z-index: 1000;
-    background: rgba(36, 44, 59, 0.9);
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 12px;
 }
 
-.legend div {
-    display: flex;
-    align-items: center;
-    margin: 4px 0;
-}
-
-.legend span.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    margin-right: 8px;
-}
-
-.legend {
-    position: absolute;
+.legend-large {
     bottom: 200px;
-    left: 20px;        /* <-- к левому краю */
-    right: auto;       /* <-- убрать right */
-    z-index: 1000;
-    background: rgba(36, 44, 59, 0.9);
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 12px;
-    max-height: 300px;
-    overflow-y: auto;
-}
-}
-.legend-section {
-    margin-bottom: 12px;
-}
-.legend-section strong {
-    display: block;
-    margin-bottom: 6px;
-    color: #2ECC71;
+    left: 20px;
+    max-width: 280px;
 }
 
 /* Кнопка настроек */
