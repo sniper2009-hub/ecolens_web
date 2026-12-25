@@ -133,6 +133,19 @@ body {
     margin-right: 8px;
 }
 
+.legend {
+    max-height: 300px;
+    overflow-y: auto;
+}
+.legend-section {
+    margin-bottom: 12px;
+}
+.legend-section strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #2ECC71;
+}
+
 /* Кнопка настроек */
 .settings-btn {
     position: absolute;
