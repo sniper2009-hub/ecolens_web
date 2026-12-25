@@ -74,6 +74,8 @@ function renderMarkers() {
     // Ставим цвет текста такой же, как у круга
     aqiEl.style.color = color;
 
+    updateGradient(value);
+
     if (currentLayer === 'air') {
         aqiEl.textContent = `AQI ${record.aqi}`;
         detailsEl.textContent = `PM2.5: ${record.pm25} · PM10: ${record.pm10} · NO2: ${record.no2}`;
