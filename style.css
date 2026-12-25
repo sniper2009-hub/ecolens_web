@@ -35,6 +35,28 @@ body {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
+.gradient-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin: 8px 0;
+    transition: background 0.3s;
+}
+.gradient-green {
+    background: linear-gradient(90deg, #2ECC71, #2ECC71);
+}
+.gradient-yellow {
+    background: linear-gradient(90deg, #2ECC71, #F1C40F);
+}
+.gradient-orange {
+    background: linear-gradient(90deg, #2ECC71, #F1C40F, #E67E22);
+}
+.gradient-red {
+    background: linear-gradient(90deg, #E67E22, #E74C3C);
+}
+.gradient-purple {
+    background: linear-gradient(90deg, #E74C3C, #8E44AD);
+}
+
 /* Панель слоёв */
 .layers {
     position: absolute;
