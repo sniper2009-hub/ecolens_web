@@ -118,6 +118,23 @@ function toggleTheme() {
     }
 }
 
+const fishingSpots = [
+    { lat: 55.75, lon: 37.62, allowed: true,  name: 'Москва-река (центр)' },
+    { lat: 55.70, lon: 37.65, allowed: false, name: 'Москва-река (юг)' },
+    { lat: 55.80, lon: 37.55, allowed: true,  name: 'Химкинское водохранилище' },
+    { lat: 55.72, lon: 37.70, allowed: false, name: 'Яуза' }
+];
+
+fishingSpots.forEach(spot => {
+    const icon = L.icon({
+        iconUrl: spot.allowed ? 'img/fish_ok.png' : 'img/fish_no.png',
+        iconSize: [24, 24]
+    });
+    L.marker([spot.lat, spot.lon], { icon: icon })
+        .addTo(map)
+        .bindPopup(`<b>${spot.name}</b><br>${spot.allowed ? 'Рыбалка разрешена' : 'Рыбалка запрещена'}`);
+});
+
 
 
 
