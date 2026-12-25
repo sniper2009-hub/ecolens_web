@@ -21,22 +21,22 @@
         <button class="layer-btn" onclick="setLayer('emissions', this)">Выбросы</button>
     </div>
 
-    <div class="legend">
-    <div class="legend-section">
-        <strong>Цвета загрязнения</strong>
-        <div><span class="dot" style="background:#2ECC71"></span> Стабильно (AQI &lt; 50)</div>
-        <div><span class="dot" style="background:#F1C40F"></span> Умеренно (50–100)</div>
-        <div><span class="dot" style="background:#E74C3C"></span> Сильное (100+)</div>
-    </div>
-    <div class="legend-section">
-        <strong>Расшифровка показателей</strong>
-        <div><b>AQI</b> — индекс качества воздуха</div>
-        <div><b>PM2.5</b> — мелкие частицы (мкг/м³)</div>
-        <div><b>PM10</b> — крупные частицы (мкг/м³)</div>
-        <div><b>NO2</b> — диоксид азота (мкг/м³)</div>
-        <div><b>CO</b> — угарный газ (мг/м³)</div>
-        <div><b>SO2</b> — диоксид серы (мкг/м³)</div>
-    </div>
+   <!-- Маленькая легенда (цвета) — справа -->
+<div class="legend legend-small">
+    <div><span class="dot" style="background:#2ECC71"></span> Стабильно (AQI &lt; 50)</div>
+    <div><span class="dot" style="background:#F1C40F"></span> Умеренно (50–100)</div>
+    <div><span class="dot" style="background:#E74C3C"></span> Сильное (100+)</div>
+</div>
+
+<!-- Большая легенда (расшифровка) — слева -->
+<div class="legend legend-large">
+    <strong>Расшифровка показателей</strong>
+    <div><b>AQI</b> — индекс качества воздуха</div>
+    <div><b>PM2.5</b> — мелкие частицы (мкг/м³)</div>
+    <div><b>PM10</b> — крупные частицы (мкг/м³)</div>
+    <div><b>NO2</b> — диоксид азота (мкг/м³)</div>
+    <div><b>CO</b> — угарный газ (мг/м³)</div>
+    <div><b>SO2</b> — диоксид серы (мкг/м³)</div>
 </div>
 
     <!-- Кнопка "Настройки" -->
