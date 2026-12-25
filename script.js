@@ -132,10 +132,24 @@ function updateGradient(value) {
 }
 
 const fishingSpots = [
+    // Разрешённые места
     { lat: 55.75, lon: 37.62, allowed: true,  name: 'Москва-река (центр)' },
-    { lat: 55.70, lon: 37.65, allowed: false, name: 'Москва-река (юг)' },
     { lat: 55.80, lon: 37.55, allowed: true,  name: 'Химкинское водохранилище' },
-    { lat: 55.72, lon: 37.70, allowed: false, name: 'Яуза' }
+    { lat: 55.85, lon: 37.45, allowed: true,  name: 'Строгинская пойма' },
+    { lat: 55.78, lon: 37.70, allowed: true,  name: 'Серебряный бор' },
+    { lat: 55.72, lon: 37.60, allowed: true,  name: 'Борисовские пруды' },
+    { lat: 55.68, lon: 37.55, allowed: true,  name: 'Царицынские пруды' },
+    { lat: 55.82, lon: 37.65, allowed: true,  name: 'Яуза (север)' },
+    { lat: 55.65, lon: 37.70, allowed: true,  name: 'Кузьминские пруды' },
+    { lat: 55.90, lon: 37.50, allowed: true,  name: 'Клязьминское водохранилище' },
+    { lat: 55.88, lon: 37.75, allowed: true,  name: 'Учинское водохранилище' },
+
+    // Запрещённые места (загрязнение или запрет)
+    { lat: 55.70, lon: 37.65, allowed: false, name: 'Москва-река (юг)' },
+    { lat: 55.72, lon: 37.70, allowed: false, name: 'Яуза (центр)' },
+    { lat: 55.60, lon: 37.60, allowed: false, name: 'Чертановский пруд' },
+    { lat: 55.76, lon: 37.80, allowed: false, name: 'Пруд в Перово' },
+    { lat: 55.83, lon: 37.80, allowed: false, name: 'Пруд в Медведково' }
 ];
 
 fishingSpots.forEach(spot => {
