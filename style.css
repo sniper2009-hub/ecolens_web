@@ -156,8 +156,18 @@ body {
 }
 
 .legend {
+    position: absolute;
+    bottom: 200px;
+    left: 20px;        /* <-- к левому краю */
+    right: auto;       /* <-- убрать right */
+    z-index: 1000;
+    background: rgba(36, 44, 59, 0.9);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
     max-height: 300px;
     overflow-y: auto;
+}
 }
 .legend-section {
     margin-bottom: 12px;
